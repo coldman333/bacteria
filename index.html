@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Microcosm</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="arena" width="1280" height="800"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="row top">
+          <div class="pill"><span class="label">Mass</span><span id="hud-mass">0</span></div>
+          <div class="pill"><span class="label">Score</span><span id="hud-score">0</span></div>
+          <div class="pill"><span class="label">Time</span><span id="hud-time">0s</span></div>
+          <div class="pill"><span class="label">Dash</span><span id="hud-dash">OK</span></div>
+        </div>
+        <div class="row bottom">
+          <div id="infection-panel" class="infection hidden">
+            <div class="infection-head">
+              <span id="infection-name">Infected</span>
+              <span id="infection-timer">0.0s</span>
+            </div>
+            <div class="bar"><div id="infection-progress" class="bar-fill"></div></div>
+            <div class="infection-foot">
+              <span id="infection-target">Eat 0 biomass</span>
+              <span id="infection-penalty">-0</span>
+            </div>
+          </div>
+          <div class="hint">Move: WASD / Arrows · Dash: Space</div>
+        </div>
+      </div>
+
+      <!-- Start screen -->
+      <div id="screen-start" class="screen">
+        <div class="card">
+          <h1>Microcosm</h1>
+          <p>You are a single cell. Eat the small, dodge the large. Survive the viruses.</p>
+          <ul class="tips">
+            <li><span class="dot green"></span> Food &amp; small bacteria = safe biomass</li>
+            <li><span class="dot red"></span> Larger organisms can consume you</li>
+            <li><span class="dot orange"></span> Orange virus: 15s · eat 150 to cure</li>
+            <li><span class="dot redv"></span> Red virus: 10s · eat 300 to cure</li>
+            <li>Space = dash. Bigger = slower.</li>
+          </ul>
+          <button id="btn-start" class="btn">Begin</button>
+        </div>
+      </div>
+
+      <!-- Game over screen -->
+      <div id="screen-over" class="screen hidden">
+        <div class="card">
+          <h1 id="over-title">Consumed</h1>
+          <p id="over-reason">You were absorbed.</p>
+          <div class="stats">
+            <div><span class="label">Final mass</span><span id="over-mass">0</span></div>
+            <div><span class="label">Score</span><span id="over-score">0</span></div>
+            <div><span class="label">Survived</span><span id="over-time">0s</span></div>
+          </div>
+          <button id="btn-retry" class="btn">Try Again</button>
+        </div>
+      </div>
+    </div>
+    <script src="./game.js" defer></script>
+  </body>
+</html>
